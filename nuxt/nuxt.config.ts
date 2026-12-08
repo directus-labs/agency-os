@@ -119,5 +119,16 @@ export default defineNuxtConfig({
 		transpile: ['v-perfect-signature'],
 	},
 
-	compatibilityDate: '2024-07-28',
+	// Workers Builds sets WORKERS_CI. This Nitro version doesn't detect it, so the preset is picked here.
+	nitro: {
+		preset: process.env.WORKERS_CI ? 'cloudflare-module' : undefined,
+		cloudflare: {
+			deployConfig: true,
+			nodeCompat: true,
+		},
+	},
+
+	// On Cloudflare a later date makes Nitro build for Workers static assets instead of the older Workers Sites.
+	// This Nitro version ignores a per-platform date for Workers, so the date itself switches.
+	compatibilityDate: process.env.WORKERS_CI ? '2025-01-01' : '2024-07-28',
 });
