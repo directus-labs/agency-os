@@ -1,0 +1,12 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "agency-os",
+	"compatibility_date": "2026-12-01",
+	// Server-side rendering calls the site's own /api/proxy, and Workers block fetches to their own address without this.
+	"compatibility_flags": ["global_fetch_strictly_public"],
+	// Keep runtime variables set in the Cloudflare dashboard when deploying.
+	"keep_vars": true,
+	"observability": {
+		"enabled": true,
+	},
+}

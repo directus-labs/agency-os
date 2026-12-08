@@ -16,3 +16,8 @@ directus/uploads/*
 directus/extensions/*
 !directus/extensions/.gitkeep
 .directus-template-cli
+
+# Cloudflare
+.wrangler
+.dev.vars*
+!.dev.vars.example
